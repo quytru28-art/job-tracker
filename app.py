@@ -1,6 +1,7 @@
 import streamlit as st
 from database import init_db, add_job, get_all_jobs, delete_job, update_status
 import pandas as pd
+from ml_model import predict_callback
 
 st.set_page_config(page_title="Job Tracker", page_icon=" 💼 ",layout="wide")
 
@@ -70,3 +71,22 @@ if jobs:
             st.success("Job deleted!")
             st.rerun()
         
+st.subheader(":robot: Predict Callback Chance")
+
+with st.form("precit_form"):
+    pred_company = st.text_input("Company Name")
+    pred_position = st.text_input("Position")
+    predict_submitted = st.form_submit_button("predict")
+    
+    if predict_submitted:
+        if pred_company and pred_position:
+            probabbility, error = predict_callback(pred_company, pred_position)
+            if error:
+                st.warning(error)
+            elif probabbility >= 50:
+                st.success(f"✅ {probabbility}% chance of getting callback!")
+            else:
+                st.error(f"❌ {probabbility}% chance of gettting callback!")
+                
+        else:
+            st.error("please enter both company and position")
