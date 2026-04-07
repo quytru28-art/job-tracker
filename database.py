@@ -1,7 +1,10 @@
 import sqlite3
 from datetime import datetime
 
+import os
+
 def get_connection():
+    os.makedirs("data", exist_ok=True)
     conn = sqlite3.connect("data/jobs.db")
     return conn
 
